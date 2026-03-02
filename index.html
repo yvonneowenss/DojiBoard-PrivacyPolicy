@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DojiBoard — Privacy Policy</title>
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --surface: #101728;
+            --surface-2: #151d30;
+            --border: #1e2a42;
+            --border-hover: #2a3a58;
+            --text: #c8ccd6;
+            --text-muted: #7b8498;
+            --white: #f2efe8;
+            --green: #d4a54a;
+            --green-dim: rgba(212, 165, 74, 0.1);
+            --green-border: rgba(212, 165, 74, 0.2);
+            --red: #c0564e;
+            --red-dim: rgba(192, 86, 78, 0.08);
+            --red-border: rgba(192, 86, 78, 0.15);
+            --blue: #6b93c4;
+            --blue-dim: rgba(107, 147, 196, 0.1);
+            --blue-border: rgba(107, 147, 196, 0.18);
+            --amber: #e8b84a;
+            --amber-dim: rgba(232, 184, 74, 0.08);
+            --amber-border: rgba(232, 184, 74, 0.15);
+            --purple: #9a8abf;
+            --purple-dim: rgba(154, 138, 191, 0.08);
+            --radius: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient glows */
+        .glow-tl {
+            position: fixed;
+            top: -180px;
+            left: -120px;
+            width: 600px;
+            height: 450px;
+            background: radial-gradient(ellipse, rgba(212, 165, 74, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .glow-br {
+            position: fixed;
+            bottom: -200px;
+            right: -100px;
+            width: 500px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(107, 147, 196, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Subtle scanline texture */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255,255,255,0.03) 2px,
+                rgba(255,255,255,0.03) 4px
+            );
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 1;
+            border-bottom: 1px solid var(--border);
+            background: rgba(16, 23, 40, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        header .inner {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #d4a54a, #8b6914);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo-name {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--white);
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 8px;
+        }
+
+        .hdr-badge {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 12px;
+            border-radius: 100px;
+        }
+
+        .hdr-badge.green {
+            background: var(--amber-dim);
+            color: var(--amber);
+            border: 1px solid var(--amber-border);
+        }
+
+        .hdr-badge.blue {
+            background: var(--blue-dim);
+            color: var(--blue);
+            border: 1px solid var(--blue-border);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            z-index: 1;
+            padding: 64px 0 44px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4.5vw, 42px);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+
+        .hero .sub {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 20px;
+        }
+
+        .hero .date {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        /* Container */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Main */
+        main {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 72px;
+        }
+
+        section {
+            margin-bottom: 32px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 28px;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+        }
+
+        /* Section labels */
+        .sec-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+        }
+
+        .sec-label.green { color: var(--green); }
+        .sec-label.red { color: var(--red); }
+        .sec-label.blue { color: var(--blue); }
+        .sec-label.amber { color: var(--amber); }
+        .sec-label.purple { color: var(--purple); }
+
+        .sec-label .pip {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.3px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        p:last-child { margin-bottom: 0; }
+
+        strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Lists */
+        .lst {
+            list-style: none;
+            margin: 14px 0 0;
+        }
+
+        .lst li {
+            position: relative;
+            padding: 8px 0 8px 24px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .lst li:last-child { border-bottom: none; padding-bottom: 0; }
+        .lst li:first-child { padding-top: 0; }
+
+        .lst li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .lst.green li::before { background: var(--green); box-shadow: 0 0 6px rgba(0,200,83,0.35); }
+        .lst.red li::before { background: var(--red); box-shadow: 0 0 6px rgba(255,61,87,0.3); }
+        .lst.blue li::before { background: var(--blue); box-shadow: 0 0 6px rgba(33,150,243,0.3); }
+
+        .lst li strong { color: var(--text); }
+
+        /* Callout boxes */
+        .callout {
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .callout.green { background: var(--green-dim); border: 1px solid var(--green-border); }
+        .callout.red { background: var(--red-dim); border: 1px solid var(--red-border); }
+        .callout.blue { background: var(--blue-dim); border: 1px solid var(--blue-border); }
+        .callout.amber { background: var(--amber-dim); border: 1px solid var(--amber-border); }
+
+        /* API grid */
+        .api-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .api-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .api-box .api-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--white);
+            margin-bottom: 2px;
+        }
+
+        .api-box .api-role {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--amber);
+            margin-bottom: 6px;
+        }
+
+        .api-box .api-url {
+            font-size: 11px;
+            color: var(--blue);
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            margin-bottom: 8px;
+        }
+
+        .api-box .api-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Permission chips */
+        .perm-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .perm-row {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .perm-tag {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--amber);
+            background: var(--amber-dim);
+            border: 1px solid var(--amber-border);
+            padding: 3px 10px;
+            border-radius: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .perm-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Security badges inline */
+        .sec-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .sec-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .sec-badge .icon {
+            margin-right: 4px;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .card { padding: 22px 18px; }
+            .hero { padding: 44px 0 28px; }
+            .api-grid { grid-template-columns: 1fr; }
+            .header-badges { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-tl"></div>
+    <div class="glow-br"></div>
+    <div class="scanlines"></div>
+
+    <header>
+        <div class="inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                </div>
+                <span class="logo-name">DojiBoard</span>
+            </a>
+            <div class="header-badges">
+                <span class="hdr-badge blue">Open Source APIs</span>
+                <span class="hdr-badge green">Zero Data Collection</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p class="sub">DojiBoard is a free Chrome extension for stock market, forex, and macroeconomic analysis. Your data stays on your device.</p>
+            <p class="date">Effective: July 2025</p>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+
+            <!-- 1. Introduction -->
+            <section>
+                <div class="card">
+                    <div class="sec-label green"><span class="pip"></span> Introduction</div>
+                    <h2>1. Introduction</h2>
+                    <p>DojiBoard is a free Chrome extension for stock market, forex, and macroeconomic analysis. This Privacy Policy explains how DojiBoard handles your data.</p>
+                    <div class="callout green">
+                        <strong>The short version:</strong> your data stays on your device. DojiBoard operates no servers, collects no personal information, and sends nothing except financial queries (ticker symbols) to public APIs.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Data We Collect -->
+            <section>
+                <div class="card">
+                    <div class="sec-label green"><span class="pip"></span> Local Storage</div>
+                    <h2>2. Data We Collect</h2>
+                    <p>DojiBoard does <strong>NOT</strong> collect, transmit, or store any personal data on external servers.</p>
+                    <p>All user data is stored locally on your device using Chrome's <strong>chrome.storage.local</strong> API:</p>
+                    <ul class="lst green">
+                        <li><strong>Watchlist</strong> — tracked tickers</li>
+                        <li><strong>Settings and preferences</strong> — theme, language, chart defaults</li>
+                        <li><strong>Custom API keys</strong> — if you enter your own</li>
+                        <li><strong>Drawing objects on charts</strong> — trend lines, Fibonacci levels, etc.</li>
+                        <li><strong>Cached market data</strong> — quotes, charts, news for offline access</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 3. Third-Party APIs -->
+            <section>
+                <div class="card">
+                    <div class="sec-label blue"><span class="pip"></span> Data Sources</div>
+                    <h2>3. Third-Party API Services</h2>
+                    <p>DojiBoard connects to the following APIs solely to fetch publicly available financial data. No personal information is sent — only financial queries (ticker symbols, timeframes).</p>
+                    <div class="api-grid">
+                        <div class="api-box">
+                            <div class="api-name">Yahoo Finance</div>
+                            <div class="api-role">Primary</div>
+                            <div class="api-url">query1.finance.yahoo.com</div>
+                            <div class="api-desc">Quotes, charts, screener, search, news. No API key required.</div>
+                        </div>
+                        <div class="api-box">
+                            <div class="api-name">Alpha Vantage</div>
+                            <div class="api-role">Secondary</div>
+                            <div class="api-url">alphavantage.co</div>
+                            <div class="api-desc">Quotes, charts, sectors, news. Free tier API key.</div>
+                        </div>
+                        <div class="api-box">
+                            <div class="api-name">Finnhub</div>
+                            <div class="api-role">Tertiary</div>
+                            <div class="api-url">finnhub.io</div>
+                            <div class="api-desc">Quotes, candles, news, real-time WebSocket prices. Free tier API key.</div>
+                        </div>
+                        <div class="api-box">
+                            <div class="api-name">FRED</div>
+                            <div class="api-role">Macro Data</div>
+                            <div class="api-url">api.stlouisfed.org</div>
+                            <div class="api-desc">GDP, CPI, unemployment, economic calendar. Free tier API key.</div>
+                        </div>
+                    </div>
+                    <div class="callout blue">
+                        DojiBoard also maintains a WebSocket connection to <strong>wss://ws.finnhub.io</strong> for real-time watchlist prices (only when popup is open and market is active).
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. API Keys -->
+            <section>
+                <div class="card">
+                    <div class="sec-label amber"><span class="pip"></span> API Keys</div>
+                    <h2>4. API Keys</h2>
+                    <p>DojiBoard ships with free-tier API keys. You may replace them with your own via Settings.</p>
+                    <p>All keys are stored locally and <strong>never transmitted to any server</strong> other than the respective API provider.</p>
+                </div>
+            </section>
+
+            <!-- 5. Permissions -->
+            <section>
+                <div class="card">
+                    <div class="sec-label green"><span class="pip"></span> Permissions</div>
+                    <h2>5. Permissions</h2>
+                    <p>DojiBoard requests only the minimum Chrome permissions:</p>
+                    <div class="perm-stack">
+                        <div class="perm-row">
+                            <span class="perm-tag">storage</span>
+                            <span class="perm-text">Local settings, watchlist, cache, drawings</span>
+                        </div>
+                        <div class="perm-row">
+                            <span class="perm-tag">alarms</span>
+                            <span class="perm-text">Periodic data refreshes</span>
+                        </div>
+                        <div class="perm-row">
+                            <span class="perm-tag">host</span>
+                            <span class="perm-text">4 API domains + 1 WebSocket</span>
+                        </div>
+                    </div>
+                    <div class="callout green" style="margin-top: 16px;">
+                        <strong>Not requested:</strong> tabs, activeTab, scripting, notifications, webRequest, &lt;all_urls&gt;.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Data Sharing -->
+            <section>
+                <div class="card">
+                    <div class="sec-label red"><span class="pip"></span> Data Sharing</div>
+                    <h2>6. Data Sharing</h2>
+                    <p>DojiBoard does <strong>NOT</strong>:</p>
+                    <ul class="lst red">
+                        <li>Sell, rent, or share data with third parties</li>
+                        <li>Use analytics, tracking, or telemetry</li>
+                        <li>Send data to own servers (none exist)</li>
+                        <li>Include ads or ad-tracking scripts</li>
+                        <li>Use cookies or browser fingerprinting</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 7. Data Retention -->
+            <section>
+                <div class="card">
+                    <div class="sec-label blue"><span class="pip"></span> Retention</div>
+                    <h2>7. Data Retention</h2>
+                    <p>All data is stored locally for as long as the extension is installed. Cached data is automatically cleaned every <strong>60 minutes</strong>.</p>
+                    <p>Uninstalling DojiBoard removes all stored data.</p>
+                </div>
+            </section>
+
+            <!-- 8. Children's Privacy -->
+            <section>
+                <div class="card">
+                    <div class="sec-label purple"><span class="pip"></span> Children</div>
+                    <h2>8. Children's Privacy</h2>
+                    <p>DojiBoard is a financial analysis tool for general audiences. We do not collect personal information from anyone, including children under 13.</p>
+                </div>
+            </section>
+
+            <!-- 9. Security -->
+            <section>
+                <div class="card">
+                    <div class="sec-label green"><span class="pip"></span> Security</div>
+                    <h2>9. Security</h2>
+                    <p>DojiBoard implements the following security measures:</p>
+                    <div class="sec-badges">
+                        <span class="sec-badge"><span class="icon">🔒</span> HTTPS encrypted API requests</span>
+                        <span class="sec-badge"><span class="icon">🔒</span> WSS encrypted WebSocket</span>
+                        <span class="sec-badge"><span class="icon">🛡️</span> No remote code execution</span>
+                        <span class="sec-badge"><span class="icon">🛡️</span> CSP: script-src 'self'</span>
+                        <span class="sec-badge"><span class="icon">🚫</span> No content scripts</span>
+                        <span class="sec-badge"><span class="icon">🚫</span> No web page injection</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Changes -->
+            <section>
+                <div class="card">
+                    <div class="sec-label amber"><span class="pip"></span> Updates</div>
+                    <h2>10. Changes to This Policy</h2>
+                    <p>We may update this Privacy Policy from time to time. Changes will be reflected in the extension's update notes. Continued use of DojiBoard after changes constitutes acceptance of the updated policy.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DojiBoard. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
